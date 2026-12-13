@@ -1,19 +1,17 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        if(s.length() != t.length()) return false; 
+        // Optimal TC: O(N) SC: O(1)
+        if (s.length() != t.length()) return false;
+        int[] freq = new int[26];
 
-        //Single Array instead of 2
-        int freq[] = new int[26];
-
-        // Increase for s, decrease for t.
-        for(int i = 0; i < s.length(); i++){
+        for (int i = 0; i < s.length(); i++) {
             freq[s.charAt(i) - 'a']++;
             freq[t.charAt(i) - 'a']--;
         }
-
-        for(int i = 0; i < 26; i++){
-            if(freq[i] != 0) return false;
+        for (int count : freq) {
+            if (count != 0) return false;
         }
+
         return true;
     }
 }
